@@ -1,6 +1,6 @@
 # Protein Stability Curves
 
-An interactive teaching tool for protein thermodynamics. Students work through a six-step guided lesson on the protein stability curve (ΔG of unfolding versus temperature), predicting each answer before revealing it, while a live model responds.
+An interactive companion to the BB 581 protein stability curve worksheet and presentation. Each worksheet question sets up the live stability curve, labels what the question asks about and shows the math on the graph, all on one screen.
 
 **Live page:** https://kuhfeldrf.github.io/protein_stability_curve/
 

@@ -56,11 +56,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top .intro{margin:8px 0 0;max-width:70ch;color:var(--muted)}
 .eqn{font-family:var(--f-mono);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;line-height:1.75;max-width:100%;overflow-x:auto;white-space:nowrap}
 .eqn .t{color:var(--muted);font-family:var(--f-body);font-size:12px;display:block;white-space:normal}
-.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
-@media (max-width:700px){.map{grid-template-columns:1fr}}
-.map div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:13.5px}
-.map b{font-family:var(--f-display);font-size:14px;color:var(--fold);display:block}
-.map .qs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 
 /* Lab grid */
 .lab{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
@@ -155,8 +150,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
 @media (max-width:1260px){.two{grid-template-columns:1fr}}
+.two:has(> [hidden]){grid-template-columns:minmax(0,1fr)}
 .wf{display:grid;gap:6px}
-.wf-row{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center}
+.wf-row{display:grid;grid-template-columns:200px minmax(0,1fr) 72px;gap:10px;align-items:center}
 .wf-lab{font-family:var(--f-mono);font-size:12.5px;line-height:1.25}
 .wf-lab small{display:block;color:var(--muted);font-size:10.5px}
 .wf-track{position:relative;height:20px;background:var(--bg);border-radius:4px}
@@ -188,86 +184,163 @@ td.g{font-weight:600}
 tr.cur td{background:color-mix(in srgb,var(--fold) 16%,transparent)}
 .refs{font-size:13.5px;display:grid;gap:6px;margin:0;padding-left:20px}
 .refs a{color:var(--fold)}
+
+/* ---------- one-screen layout ---------- */
+body{font-size:14.5px;padding-block:0}
+.top{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding-block:12px 10px;gap:8px 24px}
+.top h1{font-size:26px;margin:0;line-height:1.05}
+.course{font-size:12.5px}
+.eqn{font-size:12.5px;padding:6px 12px;justify-self:center}
+.about{position:relative;margin:0;padding:0;border:0;background:none}
+.about summary{list-style:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.about summary::-webkit-details-marker{display:none}
+.about-box{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(560px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;box-shadow:0 12px 32px rgba(0,0,0,.18);font-size:13.5px}
+.about-box h3{font-size:14px;margin:10px 0 4px}.about-box h3:first-child{margin-top:0}.about-box p{margin:0}
+.refs{font-size:13px;gap:4px;padding-left:18px}
+.lab{grid-template-columns:360px minmax(0,1fr);gap:14px}
+.qhead{padding:10px 12px}
+.qbody{padding:12px 14px;gap:10px}
+.qbody h2{font-size:19px}
+.ask{font-size:14px;padding:8px 10px}
+.live{font-size:13px;padding:8px 10px;gap:4px}
+.live .m{font-size:12px;line-height:1.5}
+.btn{min-height:32px;padding:5px 11px;font-size:13px}
+.btn.sm{min-height:30px;padding:4px 10px;font-size:12.5px}
+.qfoot{padding:8px 12px}
+.sec{gap:4px}
+.panel{padding:10px 14px}
+.panel-head{margin-bottom:4px}
+.panel-head h2{font-size:15px}
+.hint{font-size:12px;color:var(--muted)}
+.tools{gap:6px 12px}
+#mainWrap{height:clamp(260px,40vw,420px)}
+.ctl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin-top:6px}
+@media (max-width:760px){.ctl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ctl-head label{font-size:13px}
+.ctl-row{grid-template-columns:minmax(0,1fr) 68px;gap:8px}
+.ctl input[type=number]{font-size:13px;padding:3px 5px}
+.strip{display:grid;grid-template-columns:200px repeat(auto-fit,minmax(0,1fr));gap:14px;min-height:0}
+.strip > [hidden]{display:none}
+.reads{grid-template-columns:1fr;align-content:start}
+.read{padding:6px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 8px}
+.read .l{grid-column:1/-1;font-size:11.5px}
+.read .v{font-size:15px}.read.big .v{font-size:17px}
+.read .u{font-size:10.5px;text-align:right}
+.wf{gap:4px}
+.wf-row{grid-template-columns:200px minmax(0,1fr) 64px;gap:8px}
+.wf-track{height:16px}
+.sums{margin-top:6px;padding:6px 10px;font-size:12px}
+#molWrap{height:120px}
+.molstats{margin-top:4px;font-size:12px}
+@media (min-width:1061px) and (min-height:620px){
+  html,body{height:100%}
+  body{overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column}
+  .lab{flex:1;min-height:0;padding-bottom:14px}
+  .qcard{position:static;height:100%;max-height:none}
+  .bench{height:100%;min-height:0;gap:12px}
+  #pCurve{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  #mainWrap{flex:1 1 auto;height:auto;min-height:180px}
+  .strip{flex:0 0 auto;max-height:42%}
+  .strip .panel{overflow:hidden}
+}
+@media (max-width:1060px){.lab{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.eqn{justify-self:stretch;white-space:normal}.about{justify-self:start}}
+.qtabs button{height:30px}
+.numrow{grid-template-columns:minmax(0,1fr) 110px 18px;gap:6px}
+.numrow input{padding:3px 6px;font-size:13px}
+.checks{gap:6px}
+.fb{min-height:0}
+.ans{padding-top:6px;font-size:13.5px}
+.slide{font-size:12px}
+.reads{background:var(--panel)}
+.read{border-bottom:1px solid var(--line)}
+.read:last-child{border-bottom:0}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;align-items:end}
+.numcell{display:grid;gap:2px;font-size:12.5px;min-width:0}
+.numcell input{font-family:var(--f-mono);font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.numgrid .btn{justify-self:start}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <div>
-      <div class="course">BB 581 · Macromolecular Structure · Fall 2026 · Athena DeGennaro, Bishal Barman &amp; Rusty Kuhfeld</div>
+    <div class="ttl">
       <h1>Protein Stability Curves</h1>
-      <p class="intro">The interactive companion to the worksheet. Pick a question on the left: it sets up the curve, labels what the question asks about, and shows each step of the math on the graph. Predict first, then test it here.</p>
+      <div class="course">BB 581 worksheet companion · Athena DeGennaro, Bishal Barman &amp; Rusty Kuhfeld</div>
     </div>
-    <div class="eqn" aria-label="Stability equation">
-      <span class="t">Two-state N ⇌ U, ΔG = G<sub>U</sub> − G<sub>N</sub>, constant ΔC<sub>p</sub></span>
-      ΔG(T) = ΔH<sub>m</sub>(1 − T/T<sub>m</sub>) + ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)]<br>
-      K<sub>u</sub> = exp(−ΔG/RT) · f<sub>u</sub> = K<sub>u</sub>/(1 + K<sub>u</sub>)
-    </div>
+    <div class="eqn" aria-label="Stability equation">ΔG(T) = ΔH<sub>m</sub>(1 − T/T<sub>m</sub>) + ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)]   K<sub>u</sub> = e<sup>−ΔG/RT</sup>   f<sub>u</sub> = K<sub>u</sub>/(1 + K<sub>u</sub>)</div>
+    <details class="about">
+      <summary>Model &amp; references</summary>
+      <div class="about-box">
+        <h3>Assumptions</h3>
+        <p>Two-state folding (N ⇌ U), ΔG = G<sub>U</sub> − G<sub>N</sub>; ΔC<sub>p</sub> independent of temperature; reversible unfolding at equilibrium; constant solution conditions. T in K = °C + 273.15; R = 0.008314 kJ/(mol·K).</p>
+        <h3>Limitations</h3>
+        <p>Folding intermediates may exist; aggregation can prevent reversibility; equilibrium stability does not describe folding rates. The molecule animation shows equilibrium populations; its flip speed is not real kinetics.</p>
+        <h3>References</h3>
+        <ol class="refs">
+          <li>Becktel, W. J., &amp; Schellman, J. A. (1987). Protein stability curves. <i>Biopolymers</i>, 26(11), 1859–1877. <a href="https://doi.org/10.1002/bip.360261104">doi:10.1002/bip.360261104</a></li>
+          <li>Privalov, P. L. (1990). Cold denaturation of proteins. <i>Critical Reviews in Biochemistry and Molecular Biology</i>, 25(4), 281–305. <a href="https://doi.org/10.3109/10409239009090613">doi:10.3109/10409239009090613</a></li>
+          <li>Privalov, P. L. (1979). Stability of proteins: small globular proteins. <i>Advances in Protein Chemistry</i>, 33, 167–241. <a href="https://doi.org/10.1016/S0065-3233(08)60460-X">doi:10.1016/S0065-3233(08)60460-X</a></li>
+          <li>Dill, K. A., &amp; Bromberg, S. (2011). <i>Molecular Driving Forces</i> (2nd ed.). Garland Science.</li>
+          <li>Cotten, M. (2026). BB 481/581 course materials: protein folding and stability. Oregon State University.</li>
+        </ol>
+        <p class="small">Simulation built with Claude (Anthropic). Defaults match the worksheet: T<sub>m</sub> = 88.5 °C, ΔH<sub>m</sub> = 435 kJ/mol, ΔC<sub>p</sub> = 7.32 kJ/(mol·K).</p>
+      </div>
+    </details>
   </header>
-
-  <nav class="map" aria-label="Questions by learning goal">
-    <div><b>Understand</b>Can proteins unfold at both high and low temperatures?<span class="qs"><button class="qchip" data-goq="0">Q1</button><button class="qchip" data-goq="4">Q5</button></span></div>
-    <div><b>Predict</b>How do thermodynamic parameters influence stability?<span class="qs"><button class="qchip" data-goq="1">Q2</button></span></div>
-    <div><b>Apply</b>How do changes in free energy affect folding populations and mutations?<span class="qs"><button class="qchip" data-goq="2">Q3</button><button class="qchip" data-goq="3">Q4</button></span></div>
-  </nav>
 
   <div class="lab">
     <aside class="qcard" aria-label="Worksheet questions">
       <div class="qhead">
-        <div class="row"><span class="small" id="qCount">Question 1 of 5</span><span class="keyshint">Keys: ← → questions · L labels</span></div>
         <div class="qtabs" id="qtabs" role="tablist" aria-label="Questions"></div>
       </div>
       <div class="qbody" id="qbody" aria-live="polite"></div>
       <div class="qfoot">
         <button class="btn" id="prev">← Previous</button>
-        <button class="btn primary" id="next">Next question →</button>
+        <span class="keyshint" id="qCount"></span>
+        <button class="btn primary" id="next">Next →</button>
       </div>
     </aside>
 
     <section class="bench">
       <div class="panel" id="pCurve">
         <div class="panel-head">
-          <h2>Stability curve ΔG(T) <span class="look">Look here</span></h2>
           <div class="legend">
-            <span><i class="sw" style="background:var(--ink)"></i><span id="lgCur">ΔG of unfolding</span></span>
+            <span><i class="sw" style="background:var(--fold)"></i><span id="lgCur">ΔG of unfolding</span></span>
             <span data-pin><i class="sw dash"></i><span id="lgPin">Pinned</span></span>
             <span data-comp><i class="sw" style="background:var(--enth)"></i>ΔH(T)</span>
             <span data-comp><i class="sw" style="background:var(--ent)"></i>TΔS(T)</span>
+            <span class="hint">Drag the chart to move T</span>
+          </div>
+          <div class="tools">
+            <button class="btn sm primary" id="play" aria-pressed="false">▶ Sweep T</button>
+            <label class="chk"><input type="checkbox" id="cbLab" checked> Labels</label>
+            <button class="btn sm" id="reset">Reset</button>
           </div>
         </div>
         <div class="cv" id="mainWrap"><canvas id="cvMain" role="img" aria-label="Stability curve: free energy of unfolding versus temperature, with landmarks"></canvas></div>
-        <div class="caption">Drag across the chart to move the probe temperature. Teal: ΔG &gt; 0, native favored. Orange: ΔG &lt; 0, unfolded favored.</div>
-        <div class="controls">
-          <div class="ctl-grid">
-            <div class="ctl probe" id="cT">
-              <div class="ctl-head"><label for="inT">Probe temperature T</label><span class="unit">°C</span></div>
-              <div class="ctl-row"><input type="range" id="rT" min="-40" max="130" step="0.1" aria-label="Probe temperature slider"><input type="number" id="inT" min="-40" max="130" step="0.1"></div>
-            </div>
-            <div class="ctl" id="cTm">
-              <div class="ctl-head"><label for="inTm">T<sub>m</sub></label><span class="unit">°C</span></div>
-              <div class="ctl-row"><input type="range" id="rTm" min="20" max="125" step="0.1" aria-label="Melting temperature slider"><input type="number" id="inTm" min="20" max="125" step="0.1"></div>
-            </div>
-            <div class="ctl" id="cH">
-              <div class="ctl-head"><label for="inH">ΔH<sub>m</sub></label><span class="unit">kJ/mol</span></div>
-              <div class="ctl-row"><input type="range" id="rH" min="20" max="1000" step="1" aria-label="Unfolding enthalpy slider"><input type="number" id="inH" min="20" max="1000" step="1"></div>
-            </div>
-            <div class="ctl" id="cCp">
-              <div class="ctl-head"><label for="inCp">ΔC<sub>p</sub></label><span class="unit">kJ/(mol·K)</span></div>
-              <div class="ctl-row"><input type="range" id="rCp" min="0" max="20" step="0.01" aria-label="Heat capacity change slider"><input type="number" id="inCp" min="0" max="20" step="0.01"></div>
-            </div>
+        <div class="ctl-grid">
+          <div class="ctl probe" id="cT">
+            <div class="ctl-head"><label for="inT">Temperature T</label><span class="unit">°C</span></div>
+            <div class="ctl-row"><input type="range" id="rT" min="-40" max="130" step="0.1" aria-label="Probe temperature slider"><input type="number" id="inT" min="-40" max="130" step="0.1"></div>
           </div>
-          <div class="tools">
-            <span class="btns"><button class="btn primary" id="play" aria-pressed="false">▶ Sweep temperature</button></span>
-            <label class="chk"><input type="checkbox" id="cbLab" checked> Landmark labels</label>
-            <label class="chk"><input type="checkbox" id="cbComp"> ΔH and TΔS curves</label>
-            <span class="btns"><button class="btn" id="pin">Pin curve</button><button class="btn" id="reset">Reset to worksheet values</button></span>
+          <div class="ctl" id="cTm">
+            <div class="ctl-head"><label for="inTm">T<sub>m</sub></label><span class="unit">°C</span></div>
+            <div class="ctl-row"><input type="range" id="rTm" min="20" max="125" step="0.1" aria-label="Melting temperature slider"><input type="number" id="inTm" min="20" max="125" step="0.1"></div>
+          </div>
+          <div class="ctl" id="cH">
+            <div class="ctl-head"><label for="inH">ΔH<sub>m</sub></label><span class="unit">kJ/mol</span></div>
+            <div class="ctl-row"><input type="range" id="rH" min="20" max="1000" step="1" aria-label="Unfolding enthalpy slider"><input type="number" id="inH" min="20" max="1000" step="1"></div>
+          </div>
+          <div class="ctl" id="cCp">
+            <div class="ctl-head"><label for="inCp">ΔC<sub>p</sub></label><span class="unit">kJ/(mol·K)</span></div>
+            <div class="ctl-row"><input type="range" id="rCp" min="0" max="20" step="0.01" aria-label="Heat capacity change slider"><input type="number" id="inCp" min="0" max="20" step="0.01"></div>
           </div>
         </div>
       </div>
 
-      <div class="reads" id="reads" aria-live="polite"></div>
-
-      <div class="two">
+      <div class="strip">
+        <div class="reads" id="reads" aria-live="polite"></div>
         <div class="panel" id="pTerms">
           <div class="panel-head">
             <h2>Where ΔG comes from <span class="look">Look here</span></h2>
@@ -285,42 +358,8 @@ tr.cur td{background:color-mix(in srgb,var(--fold) 16%,transparent)}
           <div class="molstats" id="molstats"></div>
         </div>
       </div>
-
-      <div class="panel" id="pFold">
-        <div class="panel-head">
-          <h2>Fraction folded <span class="look">Look here</span></h2>
-          <span class="sub">f<sub>N</sub> = 1/(1 + K<sub>u</sub>)</span>
-        </div>
-        <div class="cv" id="sideWrap"><canvas id="cvSide" role="img" aria-label="Fraction folded versus temperature"></canvas></div>
-        <div class="caption" id="sideCap"></div>
-      </div>
     </section>
   </div>
-
-  <section class="section">
-    <h2>Model assumptions and limitations</h2>
-    <div class="cols">
-      <div class="panel"><h3>Assumptions</h3><ul><li>Two-state folding, N ⇌ U</li><li>ΔC<sub>p</sub> independent of temperature</li><li>Reversible unfolding at equilibrium</li><li>Constant solution conditions</li></ul></div>
-      <div class="panel"><h3>Limitations</h3><ul><li>Folding intermediates may exist</li><li>Aggregation can prevent reversibility</li><li>Stability says nothing about folding rates</li><li>The molecule animation shows equilibrium populations; its flip speed is not real kinetics</li></ul></div>
-    </div>
-    <details>
-      <summary>Calculation table for the current inputs</summary>
-      <p class="small" style="margin:8px 0 0">Temperatures converted with 273.15, as on the worksheet. The row nearest the probe is highlighted.</p>
-      <div class="table-scroll"><table id="tbl"></table></div>
-    </details>
-  </section>
-
-  <section class="section">
-    <h2>References</h2>
-    <ol class="refs">
-      <li>Becktel, W. J., &amp; Schellman, J. A. (1987). Protein stability curves. <i>Biopolymers</i>, 26(11), 1859–1877. <a href="https://doi.org/10.1002/bip.360261104">doi:10.1002/bip.360261104</a></li>
-      <li>Privalov, P. L. (1990). Cold denaturation of proteins. <i>Critical Reviews in Biochemistry and Molecular Biology</i>, 25(4), 281–305.</li>
-      <li>Privalov, P. L. (1979). Stability of proteins: small globular proteins. <i>Advances in Protein Chemistry</i>, 33, 167–241.</li>
-      <li>Dill, K. A., &amp; Bromberg, S. (2011). <i>Molecular Driving Forces</i> (2nd ed.). Garland Science.</li>
-      <li>Cotten, M. (2026). BB 481/581 course materials: protein folding and stability. Oregon State University.</li>
-    </ol>
-    <p class="small">Simulation built with Claude (Anthropic). Default parameters match the worksheet: T<sub>m</sub> = 88.5 °C, ΔH<sub>m</sub> = 435 kJ/mol, ΔC<sub>p</sub> = 7.32 kJ/(mol·K).</p>
-  </section>
 </div>
 
 <script>
@@ -452,8 +491,8 @@ function approach(cur, tgt, k) {
 }
 
 /* ---------- main chart ---------- */
-const cvMain = $("cvMain"), cvSide = $("cvSide"), cvMol = $("cvMol");
-let mainGeom = null, sideGeom = null;
+const cvMain = $("cvMain"), cvMol = $("cvMol");
+let mainGeom = null;
 function axes(ctx, w, h, pad, X, Y, yLabel, yFmt, yt) {
   ctx.font = `11px ${MONO}`; ctx.textBaseline = "middle";
   ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.fillStyle = C.muted; ctx.textAlign = "right";
@@ -521,7 +560,7 @@ function drawMain(kt) {
     const x1 = X(S.T - dx), x2 = X(S.T + dx), yA = Y(r.dG - m * dx), yB = Y(r.dG + m * dx);
     ctx.strokeStyle = C.ent; ctx.lineWidth = 2; ctx.setLineDash([7, 4]);
     ctx.beginPath(); ctx.moveTo(x1, yA); ctx.lineTo(x2, yB); ctx.stroke(); ctx.setLineDash([]);
-    tag(ctx, `slope = −ΔS = ${sgn(m, 3)}`, x2 + 4, yB, C.ent, "left");
+    tag(ctx, `slope = −ΔS = ${sgn(m, 3)} kJ/(mol·K)`, x2 + 4, yB, C.ent, "left");
   }
 
   // reference temperature: compare curves
@@ -532,10 +571,10 @@ function drawMain(kt) {
     const rc = g(S.refT, S.p);
     if (S.pinned) {
       const rp = g(S.refT, S.pinned.p);
-      if (Math.abs(rp.dG - rc.dG) > 0.3) arrow(ctx, xr - 10, Y(rp.dG), xr - 10, Y(rc.dG), C.unfold, false);
+      if (S.ddg && Math.abs(rp.dG - rc.dG) > 0.3) arrow(ctx, xr - 10, Y(rp.dG), xr - 10, Y(rc.dG), C.unfold, false);
       dot(ctx, xr, Y(rp.dG), C.pin, 3.6);
       tag(ctx, `${S.pinned.short} ${fmt(rp.dG, 1)}`, xr + 8, Y(rp.dG) - (rp.dG >= rc.dG ? 10 : -10), C.muted, "left");
-      if (Math.abs(rp.dG - rc.dG) > 0.3) tag(ctx, `ΔΔG ${sgn(rc.dG - rp.dG, 1)}`, xr - 16, (Y(rp.dG) + Y(rc.dG)) / 2, C.unfold, "right");
+      if (S.ddg && Math.abs(rp.dG - rc.dG) > 0.3) tag(ctx, `ΔΔG ${sgn(rc.dG - rp.dG, 1)}`, xr - 16, (Y(rp.dG) + Y(rc.dG)) / 2, C.unfold, "right");
     }
     dot(ctx, xr, Y(rc.dG), C.fold, 3.6);
     tag(ctx, `${S.curShort || ""} ${fmt(rc.dG, 1)}`.trim(), xr + 8, Y(rc.dG) + (S.pinned && g(S.refT, S.pinned.p).dG >= rc.dG ? 10 : -10), C.fold, "left");
@@ -595,44 +634,16 @@ function drawMain(kt) {
   if (S.refT == null) labelBox(ctx, lines, cols, px, Y(r.dG), w, pad, h);
 }
 
-/* ---------- fraction folded ---------- */
-function drawSide() {
-  const {ctx, w, h} = fit(cvSide);
-  const pad = {l: 62, r: 14, t: 12, b: 36};
-  const X = v => pad.l + (v - XMIN) / (XMAX - XMIN) * (w - pad.l - pad.r);
-  const Y = v => pad.t + (1 - v) * (h - pad.t - pad.b);
-  sideGeom = {pad, w, h};
-  ctx.clearRect(0, 0, w, h);
-  axes(ctx, w, h, pad, X, Y, "Fraction folded", v => (v * 100) + "%", [0, 0.5, 1]);
-  ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b); ctx.clip();
-  const step = (XMAX - XMIN) / Math.max(240, Math.round(w * 1.2));
-  const pts = p => { const a = []; for (let t = XMIN; t <= XMAX + 1e-9; t += step) a.push([X(t), Y(g(t, p).fN)]); return a; };
-  const P = pts(S.p);
-  ctx.beginPath(); ctx.moveTo(P[0][0], Y(1)); P.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(P[P.length - 1][0], Y(1)); ctx.closePath();
-  ctx.fillStyle = rgba(C.unfold, 0.18); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(P[0][0], Y(0)); P.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(P[P.length - 1][0], Y(0)); ctx.closePath();
-  ctx.fillStyle = rgba(C.fold, 0.18); ctx.fill();
-  if (S.pinned) { const Q = pts(S.pinned.p); ctx.beginPath(); Q.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = C.pin; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]); }
-  ctx.beginPath(); P.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.strokeStyle = C.fold; ctx.lineWidth = 2.5; ctx.stroke();
-  ctx.strokeStyle = C.muted; ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, Math.round(Y(.5)) + .5); ctx.lineTo(w - pad.r, Math.round(Y(.5)) + .5); ctx.stroke(); ctx.setLineDash([]);
-  ctx.restore();
-  const r = g(S.T, S.p), px = X(S.T);
-  probeLine(ctx, px, pad, h); dot(ctx, px, Y(r.fN), C.fold);
-  tag(ctx, `${pct(r.fN)} folded`, px + 12 + 70 > w - pad.r ? px - 12 : px + 12, Math.min(Math.max(Y(r.fN) + 16, pad.t + 12), h - pad.b - 12), C.ink, px + 82 > w - pad.r ? "right" : "left");
-}
-
 /* ---------- readouts, waterfall, table ---------- */
 function updateReads() {
   const r = g(S.T, S.p);
   const cells = [
-    ["ΔG unfolding", fmt(r.dG, 2), "kJ/mol", true],
-    ["ΔH(T)", fmt(r.dH, 1), "kJ/mol"],
-    ["TΔS(T)", fmt(r.TdS, 1), "kJ/mol"],
-    ["ΔS(T) = −slope", fmt(r.dS, 4), "kJ/(mol·K)"],
+    ["ΔG of unfolding", fmt(r.dG, 2), "kJ/mol", true],
     ["Kᵤ = [U]/[N]", sci(r.K), "exp(−ΔG/RT)"],
-    ["fᵤ unfolded", r.fU < 0.001 ? sci(r.fU) : pct(r.fU), r.fU < 0.5 ? oneIn(r.fU) : "folded: " + oneIn(r.fN)],
+    ["fᵤ (fraction unfolded)", r.fU < 0.001 ? sci(r.fU) : pct(r.fU), r.fU < 0.5 ? oneIn(r.fU) : "folded: " + oneIn(r.fN)],
   ];
-  if (S.pinned) { const rp = g(S.T, S.pinned.p); cells.push([`ΔΔG vs ${S.pinned.short}`, sgn(r.dG - rp.dG, 2), "kJ/mol"]); }
+  if (S.comp) cells.push(["ΔH", fmt(r.dH, 1), "kJ/mol"], ["ΔS", fmt(r.dS, 4), "kJ/(mol·K)"]);
+  if (S.pinned && S.ddg) { const rp = g(S.T, S.pinned.p); cells.push([`ΔΔG vs ${S.pinned.short}`, sgn(r.dG - rp.dG, 2), "kJ/mol"]); }
   $("reads").innerHTML = cells.map(([l, v, u, big]) => `<div class="read${big ? " big" : ""}"><div class="l">${l}</div><div class="v">${v}</div><div class="u">${u}</div></div>`).join("");
   const pill = $("pill");
   pill.textContent = r.fN > 0.9 ? "Mostly folded" : r.fN > 0.1 ? "Transition zone" : "Mostly unfolded";
@@ -641,46 +652,23 @@ function updateReads() {
 function updateWaterfall() {
   const r = g(S.T, S.p);
   $("wfT").textContent = `at ${fmt(S.T, 1)} °C (${fmt(r.T, 2)} K)`;
-  const steps = [
-    {lab: "ΔH<sub>m</sub>", tag: "enthalpy at Tm", v: r.a, c: C.enth},
-    {lab: "− TΔH<sub>m</sub>/T<sub>m</sub>", tag: "− TΔS at Tm", v: -r.b, c: C.ent},
-    {lab: "+ ΔC<sub>p</sub>(T − T<sub>m</sub>)", tag: "ΔH change with T", v: r.c, c: C.enth, light: true},
-    {lab: "− TΔC<sub>p</sub>ln(T/T<sub>m</sub>)", tag: "− TΔS change with T", v: -r.d, c: C.ent, light: true},
-  ];
+  const steps = S.comp
+    ? [{lab: "ΔH", tag: "enthalpy of unfolding", v: r.dH, c: C.enth}, {lab: "− TΔS", tag: "entropy term", v: -r.TdS, c: C.ent}]
+    : [{lab: "ΔH<sub>m</sub>(1 − T/T<sub>m</sub>)", tag: "first term", v: r.t1, c: C.enth}, {lab: "ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)]", tag: "heat-capacity term", v: r.t2, c: C.ent}];
   let cum = 0; const segs = [];
-  for (const s of steps) { segs.push([cum, cum + s.v]); cum += s.v; }
+  for (const st of steps) { segs.push([cum, cum + st.v]); cum += st.v; }
   const all = [0, ...segs.flat(), r.dG];
   let lo = Math.min(...all), hi = Math.max(...all); const sp = (hi - lo) || 1; lo -= sp * 0.03; hi += sp * 0.03;
   const P = v => ((v - lo) / (hi - lo) * 100), z = P(0);
-  const row = (lab, tg, from, to, val, color, cls, light) => {
+  const row = (lab, tg, from, to, val, color, cls) => {
     const l = Math.min(P(from), P(to)), wd = Math.max(0.6, Math.abs(P(to) - P(from)));
-    return `<div class="wf-row ${cls || ""}"><div class="wf-lab">${lab}<small>${tg}</small></div><div class="wf-track"><div class="wf-zero" style="left:${z}%"></div><div class="wf-bar" style="left:${l}%;width:${wd}%;background:${light ? rgba(color, 0.55) : color}"></div></div><div class="wf-val">${fmt(val, 1)}</div></div>`;
+    return `<div class="wf-row ${cls || ""}"><div class="wf-lab">${lab}<small>${tg}</small></div><div class="wf-track"><div class="wf-zero" style="left:${z}%"></div><div class="wf-bar" style="left:${l}%;width:${wd}%;background:${color}"></div></div><div class="wf-val">${fmt(val, 2)}</div></div>`;
   };
-  $("wf").innerHTML = steps.map((s, i) => row(s.lab, s.tag, segs[i][0], segs[i][1], s.v, s.c, "", s.light)).join("")
+  $("wf").innerHTML = steps.map((st, i) => row(st.lab, st.tag, segs[i][0], segs[i][1], st.v, st.c)).join("")
     + row("= ΔG", "height of the curve", 0, r.dG, r.dG, C.ink, "total");
-  $("sums").innerHTML =
-    `<div class="grp">Worksheet form</div>` +
-    `<div>ΔH<sub>m</sub>(1 − T/T<sub>m</sub>) = ${fmt(r.t1, 2)}</div>` +
-    `<div>ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)] = ${fmt(r.t2, 2)}</div>` +
-    `<div><span class="hl">ΔG = ${fmt(r.t1, 2)} + (${fmt(r.t2, 2)}) = ${fmt(r.dG, 2)} kJ/mol</span></div>` +
-    `<div class="grp">Enthalpy and entropy form</div>` +
-    `<div><span style="color:var(--enth)">ΔH</span> = ${fmt(r.dH, 1)}, <span style="color:var(--ent)">TΔS</span> = ${fmt(r.TdS, 1)} → ΔG = ΔH − TΔS = ${fmt(r.dG, 2)}</div>`;
-}
-let tableSig = "";
-function updateTable() {
-  const sig = JSON.stringify(S.p) + "|" + Math.round(S.T / 5);
-  if (sig === tableSig) return; tableSig = sig;
-  const near = Math.round(S.T / 5) * 5;
-  let html = `<thead><tr><th>T (°C)</th><th>T (K)</th><th>ΔH<sub>m</sub>(1 − T/T<sub>m</sub>)</th><th>ΔC<sub>p</sub>[…]</th><th>ΔG</th><th>ΔH</th><th>TΔS</th><th>K<sub>u</sub></th><th>Folded</th></tr></thead><tbody>`;
-  for (let t = -20; t <= 100; t += 5) {
-    const r = g(t, S.p);
-    html += `<tr class="${t === near ? "cur" : ""}"><td>${t}</td><td>${r.T.toFixed(2)}</td><td>${fmt(r.t1, 2)}</td><td>${fmt(r.t2, 2)}</td><td class="g">${fmt(r.dG, 2)}</td><td>${fmt(r.dH, 1)}</td><td>${fmt(r.TdS, 1)}</td><td>${sci(r.K)}</td><td>${pct(r.fN)}</td></tr>`;
-  }
-  $("tbl").innerHTML = html + "</tbody>";
-}
-function updateSideCap() {
-  const Tm = S.p.Tm + K0;
-  $("sideCap").innerHTML = `Near T<sub>m</sub>, ΔG changes by ΔH<sub>m</sub>/T<sub>m</sub> ≈ ${fmt(S.p.dH / Tm, 2)} kJ/mol per degree, while going from 90% to 10% folded needs only ΔG = ±RT ln 9 ≈ ±${fmt(R * Tm * Math.log(9), 1)} kJ/mol. That is why the transition is sharp.`;
+  $("sums").innerHTML = S.comp
+    ? `<div>ΔG = ΔH − TΔS = ${fmt(r.dH, 1)} − (${fmt(r.TdS, 1)}) = <span class="hl">${fmt(r.dG, 2)} kJ/mol</span></div>`
+    : `<div>ΔG = ${fmt(r.t1, 2)} + (${fmt(r.t2, 2)}) = <span class="hl">${fmt(r.dG, 2)} kJ/mol</span></div>`;
 }
 
 /* ---------- molecules ---------- */
@@ -696,7 +684,7 @@ function makeMol(prev) {
 }
 function drawMols(dt) {
   const {ctx, w, h} = fit(cvMol);
-  const cols = Math.max(5, Math.min(10, Math.floor(w / 58))), rows = 4, n = cols * rows;
+  const rows = Math.max(2, Math.min(4, Math.round(h / 58))), cols = Math.max(4, Math.min(12, Math.floor(w / (h / rows)))), n = cols * rows;
   if (mols.length !== n) { const old = mols; mols = []; for (let i = 0; i < n; i++) mols.push(makeMol(old[i])); }
   const r = g(S.T, S.p), k = 1.6;
   const pU = 1 - Math.exp(-k * r.fU * dt), pN = 1 - Math.exp(-k * r.fN * dt);
@@ -765,20 +753,18 @@ $("rT").addEventListener("input", e => { stopAnim(); stopSweep(); S.T = +e.targe
 $("inT").addEventListener("input", e => { const v = parseFloat(e.target.value); if (isFinite(v)) { stopAnim(); stopSweep(); S.T = Math.min(XMAX, Math.max(XMIN, v)); $("rT").value = S.T; S.dirty = true; } });
 $("inT").addEventListener("change", syncInputs);
 $("play").addEventListener("click", () => S.sweep ? stopSweep() : startSweep());
-function setComp(v) { S.comp = v; $("cbComp").checked = v; legend(); S.dirty = true; }
+function setComp(v) { S.comp = v; legend(); S.dirty = true; }
 function setLab(v) { S.showLab = v; $("cbLab").checked = v; S.dirty = true; refreshTries(); }
-$("cbComp").addEventListener("change", e => setComp(e.target.checked));
 $("cbLab").addEventListener("change", e => { if (e.target.checked && !Object.values(S.labels).some(Boolean)) S.labels = {...ALL_LABELS}; setLab(e.target.checked); });
 function setPin(p, name, short) {
   S.pinned = p ? {p: {...p}, name: name || "Pinned curve", short: short || "pinned"} : null;
-  $("pin").textContent = S.pinned ? "Unpin curve" : "Pin curve"; S.dirty = true; legend();
+  S.dirty = true; legend();
 }
 function setCur(name, short) { S.curName = name; S.curShort = short; legend(); }
-$("pin").addEventListener("click", () => setPin(S.pinned ? null : S.p, "Pinned curve", "pinned"));
-$("reset").addEventListener("click", () => { stopSweep(); setPin(null); setCur("ΔG of unfolding", ""); tweenTo({p: CLASS}); });
+$("reset").addEventListener("click", () => { QS[cur].setup(); refreshTries(); });
 function legend() {
   document.querySelectorAll("[data-comp]").forEach(el => el.hidden = !S.comp);
-  document.querySelectorAll("[data-pin]").forEach(el => el.hidden = !S.pinned);
+  document.querySelectorAll("[data-pin]").forEach(el => el.hidden = !S.pinned || S.pinned.name === S.curName);
   $("lgCur").textContent = S.curName; if (S.pinned) $("lgPin").textContent = S.pinned.name;
 }
 function dragOn(cv, geomFn) {
@@ -788,7 +774,7 @@ function dragOn(cv, geomFn) {
   cv.addEventListener("pointermove", e => { if (down) set(e); });
   const up = () => down = false; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
 }
-dragOn(cvMain, () => mainGeom); dragOn(cvSide, () => sideGeom);
+dragOn(cvMain, () => mainGeom);
 
 function tweenTo(to, dur = 1100) {
   const prev = S.tween ? S.tween.target : {p: S.p, T: S.T};
@@ -806,7 +792,7 @@ const MUT = fromStability(KC.Ts, KC.Gmax - 8, CLASS.dCp);
 const g25 = g(25, CLASS), foldK = Math.exp(8 / (R * (37 + K0)));
 const base = (o = {}) => {
   stopSweep(); setPin(null); setCur("ΔG of unfolding", ""); setComp(false);
-  S.labels = {...ALL_LABELS}; S.anatomy = true; S.tangent = false; S.refT = null; S.shift = false; S.showTh = false; S.calcStep = 0;
+  S.labels = {...ALL_LABELS}; S.anatomy = true; S.tangent = false; S.refT = null; S.shift = false; S.showTh = false; S.calcStep = 0; S.ddg = false;
   setLab(true); tweenTo({p: CLASS, T: o.T != null ? o.T : 25});
 };
 const toggleLabel = k => { S.labels[k] = !S.labels[k]; if (S.labels[k]) setLab(true); S.dirty = true; };
@@ -814,9 +800,9 @@ const toggleLabel = k => { S.labels[k] = !S.labels[k]; if (S.labels[k]) setLab(t
 const QS = [
   {
     title: "1. Read the curve",
-    slide: "Presentation: slides 3 and 5 (Anatomy of a Protein Stability Curve)",
+    slide: "Worksheet Q1 · slides 3, 5",
     ask: "Label Tc, Ts, Tm and ΔGmax on the graph. Is a protein most stable at Tm? Why?",
-    focus: ["pCurve"],
+    focus: ["pCurve"], show: [],
     setup() { base(); S.labels = {Tc: false, Ts: false, Tm: false, Gmax: false}; S.anatomy = false; },
     tries: [
       ["Label Tc", () => toggleLabel("Tc"), () => S.showLab && S.labels.Tc],
@@ -838,14 +824,13 @@ const QS = [
     check: [{type: "choice", q: "Is the protein most stable at Tm?", opts: [
       ["Yes", false, "Not quite. At T<sub>m</sub>, ΔG = 0 and half the molecules are unfolded."],
       ["No", true, "Right. ΔG is largest at T<sub>s</sub>, where the slope (−ΔS) is zero."]]}],
-    answer: `T<sub>c</sub> is the lower zero crossing (${fmt(KC.Tc, 1)} °C) and T<sub>m</sub> the upper one (88.5 °C). At both, ΔG = 0, K<sub>u</sub> = 1 and f<sub>u</sub> = 0.5. T<sub>s</sub> is the peak (${fmt(KC.Ts, 1)} °C), where dΔG/dT = −ΔS = 0, and ΔG<sub>max</sub> (${fmt(KC.Gmax, 1)} kJ/mol) is its height. So no: the folded state is most favored at T<sub>s</sub>, about ${Math.round(KC.Tm - KC.Ts)} °C below T<sub>m</sub>.`,
-    key: "Tm and Tc mark where stability is lost (ΔG = 0). Maximum stability is at Ts, where ΔS = 0.",
+    answer: `T<sub>c</sub> is the lower zero crossing (${fmt(KC.Tc, 1)} °C) and T<sub>m</sub> the upper one (88.5 °C). At both, ΔG = 0, K<sub>u</sub> = 1 and f<sub>u</sub> = 0.5. T<sub>s</sub> is the peak (${fmt(KC.Ts, 1)} °C), where dΔG/dT = −ΔS = 0, and ΔG<sub>max</sub> (${fmt(KC.Gmax, 1)} kJ/mol) is its height. So no: in free-energy terms the protein is most stable at T<sub>s</sub>, about ${Math.round(KC.Tm - KC.Ts)} °C below T<sub>m</sub>. (Strictly, K<sub>u</sub> is smallest slightly lower, at T<sub>h</sub> ≈ ${fmt(KC.Th, 1)} °C where ΔH = 0, because d ln K<sub>u</sub>/dT = ΔH/RT².) T<sub>c</sub> lies below 0 °C here, so it could only be observed in supercooled water or with added denaturant.`,
   },
   {
     title: "2. Predict → observe → explain",
-    slide: "Presentation: slides 5 and 7 (curvature d²ΔG/dT² = −ΔCp/T)",
+    slide: "Worksheet Q2 · slides 5, 7",
     ask: "Proteins A and B have identical Tm and ΔHm, but B has a larger positive ΔCp. Predict which has higher ΔG at 25 °C (below Tm). Test in the simulation. Explain the change in curvature and whether cooling always stabilizes a protein.",
-    focus: ["pCurve", "cCp"],
+    focus: ["pCurve", "cCp"], show: [],
     setup() { base(); setPin(CLASS, "Protein A", "A"); setCur("Protein A", "A"); S.refT = 25; S.labels = {Tc: true, Ts: true, Tm: true, Gmax: false}; S.anatomy = false; },
     tries: [
       ["Make protein B (ΔCp × 1.5)", () => { setCur("Protein B", "B"); tweenTo({p: PROT_B}); }],
@@ -858,23 +843,21 @@ const QS = [
       const isB = S.curShort === "B";
       let cool = "";
       if (kt.Ts != null) cool = S.T > kt.Ts ? "Above T<sub>s</sub>: slope is negative, so cooling raises ΔG." : "Below T<sub>s</sub>: slope is positive, so cooling lowers ΔG toward cold denaturation.";
-      return `<div class="m"><div>At 25 °C: ΔG(A) = ${fmt(a.dG, 1)}${isB ? `   ΔG(B) = ${fmt(b.dG, 1)}` : ""} kJ/mol</div>` +
+      return `<div class="m"><div>ΔG at 25 °C: A ${fmt(a.dG, 2)}${isB ? `, B ${fmt(b.dG, 2)}` : ""} kJ/mol</div>` +
         `<div>curvature −ΔCp/T at 25 °C: A ${fmt(-CLASS.dCp / 298.15, 4)}${isB ? `, B ${fmt(-PROT_B.dCp / 298.15, 4)}` : ""} kJ/(mol·K²)</div>` +
-        `<div>Ts: A ${fmt(KC.Ts, 1)} °C${isB ? `, B ${fmt(KB.Ts, 1)} °C` : ""}</div><div>Tc: A ${fmt(KC.Tc, 1)} °C${isB ? `, B ${fmt(KB.Tc, 1)} °C` : ""}</div>` +
-        `<div>probe ${fmt(S.T, 1)} °C: slope ${sgn(-r.dS, 3)}</div></div><div class="arrow">${cool}</div>`;
+        `<div>Ts / Tc: A ${fmt(KC.Ts, 1)} / ${fmt(KC.Tc, 1)} °C${isB ? `; B ${fmt(KB.Ts, 1)} / ${fmt(KB.Tc, 1)} °C` : ""}</div></div><div class="arrow">${cool}</div>`;
     },
     check: [{type: "choice", q: "Which protein has the higher ΔG at 25 °C?", opts: [
       ["A", true, "Right. The larger ΔCp pulls B's curve down everywhere except at Tm."],
       ["B", false, "Not quite. Make protein B and read the two values at 25 °C."],
       ["Same", false, "Not quite. They meet only at T<sub>m</sub>; elsewhere B is lower."]]}],
-    answer: `A. With T<sub>m</sub> and ΔH<sub>m</sub> fixed, the ΔC<sub>p</sub> term, ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)], is negative at every T ≠ T<sub>m</sub>, so a larger ΔC<sub>p</sub> pulls the curve down. Since d²ΔG/dT² = −ΔC<sub>p</sub>/T, a larger ΔC<sub>p</sub> also bends it more sharply. Here ΔG at 25 °C falls from ${fmt(g25.dG, 1)} to ${fmt(g(25, PROT_B).dG, 1)} kJ/mol. Cooling does not always stabilize: it raises ΔG only down to T<sub>s</sub>; below T<sub>s</sub> further cooling lowers ΔG and can cause cold denaturation. B's T<sub>s</sub> and T<sub>c</sub> both move up.`,
-    key: "ΔCp sets the curvature. A larger ΔCp gives a lower, narrower dome with cold denaturation closer to room temperature.",
+    answer: `A. With T<sub>m</sub> and ΔH<sub>m</sub> fixed, the ΔC<sub>p</sub> term, ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)], is negative at every T ≠ T<sub>m</sub>, so a larger ΔC<sub>p</sub> pulls the curve down. Since d²ΔG/dT² = −ΔC<sub>p</sub>/T, a larger ΔC<sub>p</sub> also bends it more sharply. Here ΔG at 25 °C falls from ${fmt(g25.dG, 2)} to ${fmt(g(25, PROT_B).dG, 2)} kJ/mol. Cooling does not always stabilize: it raises ΔG only down to T<sub>s</sub>; below T<sub>s</sub> further cooling lowers ΔG and can cause cold denaturation. B's T<sub>s</sub> and T<sub>c</sub> both move up.`,
   },
   {
     title: "3. Calculate the folding equilibrium",
-    slide: "Presentation: slides 9 and 10 (worked example)",
+    slide: "Worksheet Q3 · slides 9, 10",
     ask: "Tm = 88.5 °C; ΔHm = 435 kJ/mol; ΔCp = 7.32 kJ/(mol·K). At 25 °C, calculate ΔG, Ku and fu. Show your work.",
-    focus: ["pCurve", "pTerms"],
+    focus: ["pCurve", "pTerms"], show: ["pTerms", "pMol"],
     setup() { base(); },
     tries: [
       ["Step 1: ΔG on the curve", () => { S.calcStep = Math.max(S.calcStep, 1); setFocus(["pCurve", "pTerms"]); tweenTo({T: 25}); }],
@@ -884,31 +867,29 @@ const QS = [
     live() {
       const r = g(S.T, S.p), T = r.T.toFixed(2), Tm = r.Tm.toFixed(2);
       const s = [];
-      s.push(`<div>T = ${T} K, Tm = ${Tm} K</div>`);
       if (S.calcStep >= 1) s.push(`<div><b>1</b> ΔG = ${fmt(S.p.dH, 0)}(1 − ${T}/${Tm})</div><div>  + ${fmt(S.p.dCp, 2)}[(${T} − ${Tm}) − ${T} ln(${T}/${Tm})]</div><div>  = ${fmt(r.t1, 2)} + (${fmt(r.t2, 2)}) = <span class="hl">${fmt(r.dG, 2)} kJ/mol</span></div>`);
       if (S.calcStep >= 2) s.push(`<div><b>2</b> Ku = exp[−${fmt(r.dG, 2)}/(0.008314 × ${T})] = <span class="hl">${sci(r.K)}</span></div>`);
       if (S.calcStep >= 3) s.push(`<div><b>3</b> fu = Ku/(1 + Ku) = <span class="hl">${sci(r.fU)}</span> (${oneIn(r.fU)})</div>`);
-      const where = ["Press Step 1 to start. Each step points to where the number appears on the bench.",
-        "ΔG is the height of the curve at the probe. The term panel shows the two worksheet pieces adding up.",
-        "K<sub>u</sub> appears in the readout row: an exponentially small number because ΔG ≫ RT (≈ 2.5 kJ/mol).",
-        "f<sub>u</sub> is so small that every molecule in the animation stays folded. Drag the probe toward T<sub>m</sub> to see f<sub>u</sub> grow."][S.calcStep];
+      const where = ["Press Step 1. Each step highlights where its number appears.",
+        "ΔG is the height of the curve at T; the term panel adds the two worksheet terms.",
+        "K<sub>u</sub> is in the readouts: tiny because ΔG ≫ RT (≈ 2.5 kJ/mol at 25 °C).",
+        "About 2 per million unfolded, so every molecule shown stays folded. Drag T toward T<sub>m</sub> to watch f<sub>u</sub> grow."][S.calcStep];
       return `<div class="m">${s.join("")}</div><div class="arrow">${where}</div>`;
     },
     check: [{type: "num", fields: [
       {label: "ΔG (kJ/mol)", val: g25.dG, tol: 0.02},
-      {label: "Ku", val: g25.K, tol: 0.15},
-      {label: "fu", val: g25.fU, tol: 0.15}]}],
+      {label: "Ku", val: g25.K, tol: 0.3},
+      {label: "fu", val: g25.fU, tol: 0.3}]}],
     answer: `T = 298.15 K, T<sub>m</sub> = 361.65 K. ΔG = 435(1 − 298.15/361.65) + 7.32[(298.15 − 361.65) − 298.15 ln(298.15/361.65)] = ${fmt(g25.t1, 2)} + (${fmt(g25.t2, 2)}) = ${fmt(g25.dG, 2)} kJ/mol. K<sub>u</sub> = exp[−${fmt(g25.dG, 2)}/(0.008314 × 298.15)] ≈ ${sci(g25.K)}. f<sub>u</sub> = K<sub>u</sub>/(1 + K<sub>u</sub>) ≈ ${sci(g25.fU)}, so about ${(100 * g25.fN).toFixed(5)}% of the protein is folded.`,
-    key: "ΔG is the curve's height; Ku and fu follow exponentially, so 33 kJ/mol leaves fewer than 2 molecules per million unfolded.",
   },
   {
     title: "4. Apply your understanding",
-    slide: "Presentation: slides 3 and 9 (Apply: populations and mutations)",
+    slide: "Worksheet Q4 · slides 3, 9",
     ask: "A mutation lowers ΔG by 8 kJ/mol at every temperature. Predict the direction of the shift in the high-temperature Tm and calculate the fold change in Ku at 37 °C.",
-    focus: ["pCurve", "reads"],
-    setup() { base({T: 37}); setPin(CLASS, "Wild type", "WT"); setCur("Wild type", "WT"); S.refT = 37; S.shift = true; S.labels = {Tc: true, Ts: false, Tm: true, Gmax: false}; S.anatomy = false; },
+    focus: ["pCurve", "reads"], show: ["pMol"],
+    setup() { base({T: 37}); S.ddg = true; setPin(CLASS, "Wild type", "WT"); setCur("Wild type", "WT"); S.refT = 37; S.shift = true; S.labels = {Tc: true, Ts: false, Tm: true, Gmax: false}; S.anatomy = false; },
     tries: [
-      ["Apply mutation (ΔΔG = −8)", () => { setCur("Mutant", "mut"); tweenTo({p: MUT, T: 37}); }],
+      ["Apply mutation (ΔΔG = −8 kJ/mol)", () => { setCur("Mutant", "mut"); tweenTo({p: MUT, T: 37}); }],
       ["Restore wild type", () => { setCur("Wild type", "WT"); tweenTo({p: CLASS}); }],
       ["Compare at 37 °C", () => { S.refT = 37; tweenTo({T: 37}); }],
     ],
@@ -919,22 +900,21 @@ const QS = [
         `<div>Tc: WT ${fmt(KC.Tc, 1)} °C${isMut ? ` → mutant ${fmt(kt.Tc, 1)} °C` : ""}</div>` +
         `<div>At 37 °C: Ku(WT) = ${sci(wt.K)}${isMut ? `, Ku(mut) = ${sci(cur.K)}` : ""}</div>` +
         (isMut ? `<div>Ku(mut)/Ku(WT) = exp[8/(0.008314 × 310.15)] = <span class="hl">${fmt(foldK, 2)}</span></div>` : "") + `</div>` +
-        `<div class="arrow">${isMut ? "The whole curve drops by 8 kJ/mol, so both zero crossings move inward: Tm falls and Tc rises." : "Predict first, then apply the mutation."}</div>`;
+        `<div class="arrow">${isMut ? "ΔΔG = ΔG<sub>mut</sub> − ΔG<sub>WT</sub> = −8 kJ/mol at every T, so both zero crossings move inward: T<sub>m</sub> falls and T<sub>c</sub> rises." : "Predict first, then apply the mutation."}</div>`;
     },
     check: [
       {type: "choice", q: "Which way does the high-temperature Tm move?", opts: [
         ["Up", false, "Not quite. A lower curve reaches ΔG = 0 sooner as T rises."],
         ["Down", true, "Right. The lowered curve crosses zero at a lower temperature."]]},
       {type: "num", fields: [{label: "Fold change in Ku at 37 °C", val: foldK, tol: 0.05}]}],
-    answer: `T<sub>m</sub> decreases: the shifted curve crosses zero at about ${fmt(MUT.Tm, 1)} °C (and T<sub>c</sub> rises to about ${fmt(keyTemps(MUT).Tc, 1)} °C). At 310.15 K, K<sub>u,mut</sub>/K<sub>u,WT</sub> = exp[8/(0.008314 × 310.15)] ≈ ${fmt(foldK, 2)}. The unfolding equilibrium constant rises about ${Math.round(foldK)}-fold; f<sub>u</sub> rises by nearly the same factor only because it is still tiny.`,
-    key: "Lowering the curve by ΔΔG pulls both zero crossings inward and multiplies Ku by exp(−ΔΔG/RT) at every temperature.",
+    answer: `T<sub>m</sub> decreases: the shifted curve crosses zero at about ${fmt(MUT.Tm, 1)} °C (and T<sub>c</sub> rises to about ${fmt(keyTemps(MUT).Tc, 1)} °C). At 310.15 K, K<sub>u,mut</sub>/K<sub>u,WT</sub> = exp[8/(0.008314 × 310.15)] ≈ ${fmt(foldK, 2)}. The unfolding equilibrium constant rises about ${Math.round(foldK)}-fold; f<sub>u</sub> rises by nearly the same factor only because f<sub>u</sub> ≈ K<sub>u</sub> when K<sub>u</sub> ≪ 1. Here ΔΔG = ΔG<sub>mut</sub> − ΔG<sub>WT</sub> = −8 kJ/mol at every temperature; a uniform shift is purely enthalpic (ΔΔS = 0), so T<sub>s</sub> does not move.`,
   },
   {
     title: "5. Why unfold at both extremes?",
     ext: true,
-    slide: "Extension, not on the worksheet. Presentation: slides 6 and 7",
-    ask: "At both Tc and Tm, ΔG = 0. Which term drives unfolding at each extreme: ΔH or −TΔS?",
-    focus: ["pCurve", "pTerms"],
+    slide: "Extension, not on the worksheet · slides 6, 7",
+    ask: "ΔG = 0 at both Tc and Tm. Below Tc and above Tm, which term favors unfolding: ΔH or −TΔS?",
+    focus: ["pCurve", "pTerms"], show: ["pTerms"],
     setup() { base(); setComp(true); S.showTh = true; S.labels = {Tc: true, Ts: true, Tm: true, Gmax: false}; S.anatomy = false; tweenTo({p: CLASS, T: KC.Tc}); },
     tries: [
       ["Go to Tc (cold)", () => tweenTo({T: KC.Tc})],
@@ -951,10 +931,9 @@ const QS = [
       return `<div class="m"><div>T = ${fmt(S.T, 1)} °C</div><div>ΔH = ${fmt(r.dH, 1)} kJ/mol (${s(r.dH)})</div><div>ΔS = ${fmt(r.dS, 3)} kJ/(mol·K) (${s(r.dS)})</div><div>−TΔS = ${fmt(-r.TdS, 1)} kJ/mol</div><div>ΔG = ΔH − TΔS = ${fmt(r.dG, 1)}</div></div><div class="arrow">${note}</div>`;
     },
     check: [{type: "choice", q: "At Tc, which term favors unfolding?", opts: [
-      ["ΔH (negative)", true, "Right. Hydrating exposed nonpolar groups releases heat; at low T this outweighs the entropy cost."],
+      ["ΔH (negative)", true, "Right. Hydrating newly exposed groups releases heat (ΔH < 0); at low T this outweighs the unfavorable −TΔS."],
       ["−TΔS (negative)", false, "Not quite. At T<sub>c</sub>, ΔS < 0, so −TΔS is positive and opposes unfolding."]]}],
-    answer: `Cold denaturation (T<sub>c</sub> ≈ ${fmt(KC.Tc, 0)} °C): ΔH &lt; 0 and ΔS &lt; 0. Favorable hydration of newly exposed groups releases heat, but ordered, clathrate-like water lowers entropy; at low T the favorable ΔH outweighs the unfavorable −TΔS. Heat denaturation (T<sub>m</sub>): ΔH &gt; 0 and ΔS &gt; 0. Unfolding frees the chain's conformations, and at high T −TΔS outweighs the enthalpy cost. ΔH changes sign at T<sub>h</sub> = T<sub>m</sub> − ΔH<sub>m</sub>/ΔC<sub>p</sub> ≈ ${fmt(KC.Th, 1)} °C and ΔS at T<sub>s</sub> ≈ ${fmt(KC.Ts, 1)} °C.`,
-    key: "Cold denaturation is enthalpy-driven and heat denaturation entropy-driven. Both exist because ΔCp > 0 makes ΔH and ΔS change with temperature.",
+    answer: `Cold denaturation (T<sub>c</sub> ≈ ${fmt(KC.Tc, 0)} °C): ΔH &lt; 0 and ΔS &lt; 0. Hydration of newly exposed groups releases heat, and ordering of hydration water around exposed nonpolar groups outweighs the chain's conformational entropy gain, so the net ΔS &lt; 0. At low T the favorable ΔH outweighs the unfavorable −TΔS. T<sub>c</sub> is below 0 °C for this protein. Heat denaturation (T<sub>m</sub>): ΔH &gt; 0 and ΔS &gt; 0. Unfolding frees the chain's conformations, and at high T −TΔS outweighs the enthalpy cost. ΔH changes sign at T<sub>h</sub> = T<sub>m</sub> − ΔH<sub>m</sub>/ΔC<sub>p</sub> ≈ ${fmt(KC.Th, 1)} °C and ΔS at T<sub>s</sub> ≈ ${fmt(KC.Ts, 1)} °C.`,
   },
 ];
 
@@ -967,24 +946,26 @@ function renderTabs() {
 function renderCheck(q) {
   return q.check.map((c, ci) => {
     if (c.type === "choice") return `<div class="sec"><div class="chk-q">${sub(c.q)}</div><div class="choices">${c.opts.map((o, oi) => `<button class="btn" data-ch="${ci}:${oi}">${o[0]}</button>`).join("")}</div><div class="fb" id="fb${ci}"></div></div>`;
-    return `<div class="sec">${c.fields.map((f, fi) => `<div class="numrow"><label for="n${ci}_${fi}">${sub(f.label)}</label><input id="n${ci}_${fi}" inputmode="decimal" autocomplete="off" placeholder="your answer"><span class="r" id="r${ci}_${fi}"></span></div>`).join("")}<div><button class="btn" data-num="${ci}">Check</button></div></div>`;
+    return `<div class="numgrid">${c.fields.map((f, fi) => `<div class="numcell"><label for="n${ci}_${fi}">${sub(f.label)} <span class="r" id="r${ci}_${fi}"></span></label><input id="n${ci}_${fi}" inputmode="decimal" autocomplete="off" placeholder="answer"></div>`).join("")}<button class="btn" data-num="${ci}">Check</button></div>`;
   }).join("");
 }
 function renderQ() {
   const q = QS[cur]; seen.add(cur);
-  $("qCount").textContent = q.ext ? `Question 5 of 5 · extension` : `Question ${cur + 1} of 5`;
+  $("qCount").textContent = q.ext ? `Extension` : `Worksheet Q${cur + 1} of 4`;
   renderTabs();
   $("qbody").innerHTML = `
     <div><h2>${sub(q.title)}</h2><div class="slide">${q.slide.replace(/ΔCp/g, "ΔC<sub>p</sub>")}</div></div>
-    <div class="sec"><span class="lab-l">${q.ext ? "Question" : "Worksheet asks"}</span><div class="ask">${sub(q.ask)}</div></div>
-    <div class="sec"><span class="lab-l">Use the simulation</span><div class="btns" id="tries">${q.tries.map(([t], i) => `<button class="btn try" data-try="${i}">${sub(t)}</button>`).join("")}</div></div>
-    <div class="sec"><span class="lab-l">What the curve shows now</span><div class="live" id="live"></div></div>
-    <div class="sec"><span class="lab-l">Check yourself</span>${renderCheck(q)}</div>
-    <div class="sec"><button class="btn" id="reveal" aria-expanded="false" style="justify-self:start">Show answer key</button><div class="ans" id="ans" hidden>${q.answer}</div></div>
-    <div class="sec"><span class="lab-l">Key idea</span><div class="key">${sub(q.key)}</div></div>`;
+    <div class="ask">${sub(q.ask)}</div>
+    <div class="sec"><div class="btns" id="tries">${q.tries.map(([t], i) => `<button class="btn try" data-try="${i}">${sub(t)}</button>`).join("")}</div></div>
+    <div class="live" id="live"></div>
+    <div class="sec checks">${renderCheck(q)}</div>
+    <div class="sec"><button class="btn" id="reveal" aria-expanded="false" style="justify-self:start">Show answer key</button><div class="ans" id="ans" hidden>${q.answer}</div></div>`;
   $("prev").disabled = cur === 0;
   $("next").disabled = cur === QS.length - 1;
-  q.setup(); refreshTries(); setFocus(q.focus);
+  q.setup(); refreshTries();
+  $("pTerms").hidden = !q.show.includes("pTerms"); $("pMol").hidden = !q.show.includes("pMol");
+  $("pTerms").parentElement.hidden = $("pTerms").hidden && $("pMol").hidden;
+  setFocus(q.focus);
   S.dirty = true; updateLive();
   try { localStorage.setItem("psc-q", cur); } catch (_) {}
 }
@@ -994,7 +975,7 @@ function refreshTries() {
 }
 function updateLive() { const el = $("live"); if (el) el.innerHTML = QS[cur].live(); }
 function goQ(i) { cur = Math.max(0, Math.min(QS.length - 1, i)); renderQ(); $("qbody").scrollTop = 0; }
-function parseNum(s) { s = s.replace(/\s/g, "").replace(/−/g, "-").replace(/[×x*]10\^?/i, "e").replace(/[⁻]/g, "-"); return parseFloat(s); }
+function parseNum(s) { s = s.replace(/\s/g, "").replace(/[−⁻]/g, "-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).replace(/[×x*]10\^?/i, "e"); return parseFloat(s); }
 $("qbody").addEventListener("click", e => {
   const t = e.target.closest("[data-try]");
   if (t) {
@@ -1018,7 +999,6 @@ $("qbody").addEventListener("click", e => {
   if (e.target.id === "reveal") { const a = $("ans"); a.hidden = !a.hidden; e.target.setAttribute("aria-expanded", String(!a.hidden)); e.target.textContent = a.hidden ? "Show answer key" : "Hide answer key"; }
 });
 $("qtabs").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) goQ(+b.dataset.q); });
-document.querySelectorAll("[data-goq]").forEach(b => b.addEventListener("click", () => { goQ(+b.dataset.goq); document.querySelector(".lab").scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }));
 $("prev").addEventListener("click", () => goQ(cur - 1));
 $("next").addEventListener("click", () => goQ(cur + 1));
 document.addEventListener("keydown", e => {
@@ -1037,7 +1017,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => S.di
 try { const s = +localStorage.getItem("psc-q"); if (s >= 0 && s < QS.length) cur = s; } catch (_) {}
 syncInputs(); legend(); renderQ();
 
-let last = performance.now(), lastSig = "", molStatT = 0;
+let last = performance.now(), molStatT = 0;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (S.tween) {
@@ -1055,11 +1035,9 @@ function frame(now) {
   const [ym, mv] = approach(S.yMain, mainTarget(), reduced ? 1 : 0.2); S.yMain = ym;
   if (S.dirty || mv) {
     const kt = keyTemps(S.p);
-    drawMain(kt); drawSide();
+    drawMain(kt);
     if (S.dirty) {
-      const sig = [S.p.Tm.toFixed(2), S.p.dH.toFixed(1), S.p.dCp.toFixed(3)].join();
-      if (sig !== lastSig) { updateSideCap(); lastSig = sig; }
-      updateReads(); updateWaterfall(); updateTable(); updateLive();
+      updateReads(); updateWaterfall(); updateLive();
     }
     S.dirty = false;
   }
