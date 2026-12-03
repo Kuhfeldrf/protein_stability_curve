@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (max-width:1060px){.qcard{position:static;max-height:none}}
 .qhead{padding:12px 16px 10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .qhead .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.qtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.qtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .qtabs button,.qchip{height:34px;border:1px solid var(--line);background:var(--bg);border-radius:6px;font-family:var(--f-display);font-size:14px;font-weight:700;color:var(--muted);padding:0 4px}
 .qchip{height:28px;padding:0 10px;font-size:13px}
 .qtabs button.done{background:var(--tint);color:var(--fold);border-color:transparent}
@@ -835,7 +835,7 @@ const QS = [
     check: [{type: "choice", q: "Is the protein most stable at Tm?", opts: [
       ["Yes", false, "Not quite. At T<sub>m</sub>, ΔG = 0 and half the molecules are unfolded."],
       ["No", true, "Right. ΔG is largest at T<sub>s</sub>, where the slope (−ΔS) is zero."]]}],
-    answer: `T<sub>c</sub> is the lower zero crossing (${fmt(KC.Tc, 1)} °C) and T<sub>m</sub> the upper one (88.5 °C). At both, ΔG = 0, K<sub>u</sub> = 1 and f<sub>u</sub> = 0.5. T<sub>s</sub> is the peak (${fmt(KC.Ts, 1)} °C), where dΔG/dT = −ΔS = 0, and ΔG<sub>max</sub> (${fmt(KC.Gmax, 1)} kJ/mol) is its height. So no: in free-energy terms the protein is most stable at T<sub>s</sub>, about ${Math.round(KC.Tm - KC.Ts)} °C below T<sub>m</sub>. (Strictly, K<sub>u</sub> is smallest slightly lower, at T<sub>h</sub> ≈ ${fmt(KC.Th, 1)} °C where ΔH = 0, because d ln K<sub>u</sub>/dT = ΔH/RT².) T<sub>c</sub> lies below 0 °C here, so it could only be observed in supercooled water or with added denaturant.`,
+    answer: `T<sub>c</sub> is the lower zero crossing (${fmt(KC.Tc, 1)} °C); T<sub>m</sub> is the upper zero crossing (88.5 °C). T<sub>s</sub> is the peak (${fmt(KC.Ts, 1)} °C), and ΔG<sub>max</sub> (${fmt(KC.Gmax, 1)} kJ/mol) is its height. At T<sub>m</sub>, ΔG = 0, K<sub>u</sub> = 1 and f<sub>u</sub> = 0.5. At T<sub>s</sub>, ΔS = 0 because dΔG/dT = −ΔS. So no: the folded state is most thermodynamically favored, in free-energy terms, at T<sub>s</sub>, not at T<sub>m</sub>.`,
   },
   {
     title: "2. Predict → observe → explain",
@@ -862,7 +862,7 @@ const QS = [
       ["A", true, "Right. The larger ΔCp pulls B's curve down everywhere except at Tm."],
       ["B", false, "Not quite. Make protein B and read the two values at 25 °C."],
       ["Same", false, "Not quite. They meet only at T<sub>m</sub>; elsewhere B is lower."]]}],
-    answer: `A. With T<sub>m</sub> and ΔH<sub>m</sub> fixed, the ΔC<sub>p</sub> term, ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)], is negative at every T ≠ T<sub>m</sub>, so a larger ΔC<sub>p</sub> pulls the curve down. Since d²ΔG/dT² = −ΔC<sub>p</sub>/T, a larger ΔC<sub>p</sub> also bends it more sharply. Here ΔG at 25 °C falls from ${fmt(g25.dG, 2)} to ${fmt(g(25, PROT_B).dG, 2)} kJ/mol. Cooling does not always stabilize: it raises ΔG only down to T<sub>s</sub>; below T<sub>s</sub> further cooling lowers ΔG and can cause cold denaturation. B's T<sub>s</sub> and T<sub>c</sub> both move up.`,
+    answer: `A has higher ΔG at 25 °C (here ${fmt(g25.dG, 2)} vs ${fmt(g(25, PROT_B).dG, 2)} kJ/mol). At fixed T<sub>m</sub> and ΔH<sub>m</sub>, the coefficient of ΔC<sub>p</sub> in the stability equation is negative for T ≠ T<sub>m</sub>. Since d²ΔG/dT² = −ΔC<sub>p</sub>/T, increasing positive ΔC<sub>p</sub> increases downward curvature. Cooling initially increases ΔG below T<sub>m</sub>, but below T<sub>s</sub> further cooling reduces it and may eventually cause cold denaturation.`,
   },
   {
     title: "3. Calculate the folding equilibrium",
@@ -908,43 +908,16 @@ const QS = [
       const wt = g(37, CLASS), cur = g(37, S.p), kt = keyTemps(S.p);
       const isMut = S.curShort === "mut";
       return `<div class="m"><div>Tm: WT ${fmt(KC.Tm, 1)} °C${isMut ? ` → mutant ${fmt(kt.Tm, 1)} °C (${sgn(kt.Tm - KC.Tm, 1)})` : ""}</div>` +
-        `<div>Tc: WT ${fmt(KC.Tc, 1)} °C${isMut ? ` → mutant ${fmt(kt.Tc, 1)} °C` : ""}</div>` +
         `<div>At 37 °C: Ku(WT) = ${sci(wt.K)}${isMut ? `, Ku(mut) = ${sci(cur.K)}` : ""}</div>` +
-        (isMut ? `<div>Ku(mut)/Ku(WT) = exp[8/(0.008314 × 310.15)] = <span class="hl">${fmt(foldK, 2)}</span></div>` : "") + `</div>` +
-        `<div class="arrow">${isMut ? "ΔΔG = ΔG<sub>mut</sub> − ΔG<sub>WT</sub> = −8 kJ/mol at every T, so both zero crossings move inward: T<sub>m</sub> falls and T<sub>c</sub> rises." : "Predict first, then apply the mutation."}</div>`;
+        (isMut ? `<div>Ku(mut)/Ku(WT) = exp[8/(0.008314 × 310.15)] = <span class="hl">${fmt(foldK, 1)}</span></div>` : "") + `</div>` +
+        `<div class="arrow">${isMut ? "ΔG drops by 8 kJ/mol at every T, so the curve crosses zero sooner as T rises: T<sub>m</sub> falls." : "Predict first, then apply the mutation."}</div>`;
     },
     check: [
       {type: "choice", q: "Which way does the high-temperature Tm move?", opts: [
         ["Up", false, "Not quite. A lower curve reaches ΔG = 0 sooner as T rises."],
         ["Down", true, "Right. The lowered curve crosses zero at a lower temperature."]]},
       {type: "num", fields: [{label: "Fold change in Ku at 37 °C", val: foldK, tol: 0.05}]}],
-    answer: `T<sub>m</sub> decreases: the shifted curve crosses zero at about ${fmt(MUT.Tm, 1)} °C (and T<sub>c</sub> rises to about ${fmt(keyTemps(MUT).Tc, 1)} °C). At 310.15 K, K<sub>u,mut</sub>/K<sub>u,WT</sub> = exp[8/(0.008314 × 310.15)] ≈ ${fmt(foldK, 2)}. The unfolding equilibrium constant rises about ${Math.round(foldK)}-fold; f<sub>u</sub> rises by nearly the same factor only because f<sub>u</sub> ≈ K<sub>u</sub> when K<sub>u</sub> ≪ 1. Here ΔΔG = ΔG<sub>mut</sub> − ΔG<sub>WT</sub> = −8 kJ/mol at every temperature; a uniform shift is purely enthalpic (ΔΔS = 0), so T<sub>s</sub> does not move.`,
-  },
-  {
-    title: "5. Why unfold at both extremes?",
-    ext: true,
-    slide: "Extension, not on the worksheet · slides 6, 7",
-    ask: "ΔG = 0 at both Tc and Tm. Below Tc and above Tm, which term favors unfolding: ΔH or −TΔS?",
-    focus: ["pCurve", "pTerms"], show: ["pTerms"],
-    setup() { base(); setComp(true); S.showTh = true; S.labels = {Tc: true, Ts: true, Tm: true, Gmax: false}; S.anatomy = false; tweenTo({p: CLASS, T: KC.Tc}); },
-    tries: [
-      ["Go to Tc (cold)", () => tweenTo({T: KC.Tc})],
-      ["Go to Tm (heat)", () => tweenTo({T: KC.Tm})],
-      ["Sweep temperature", () => startSweep()],
-    ],
-    live() {
-      const r = g(S.T, S.p), kt = keyTemps(S.p);
-      const s = v => v < 0 ? "negative" : "positive";
-      let note;
-      if (kt.Th != null && S.T < kt.Th) note = "Below T<sub>h</sub>: ΔH < 0, so unfolding releases heat (favorable). ΔS < 0, so −TΔS opposes unfolding. Cold denaturation is enthalpy-driven.";
-      else if (kt.Ts != null && S.T < kt.Ts) note = "Between T<sub>h</sub> and T<sub>s</sub>: ΔH > 0 and ΔS < 0, so both terms oppose unfolding. Stability is near its maximum.";
-      else note = "Above T<sub>s</sub>: ΔS > 0, so −TΔS favors unfolding while ΔH > 0 opposes it. Heat denaturation is entropy-driven.";
-      return `<div class="m"><div>T = ${fmt(S.T, 1)} °C</div><div>ΔH = ${fmt(r.dH, 1)} kJ/mol (${s(r.dH)})</div><div>ΔS = ${fmt(r.dS, 3)} kJ/(mol·K) (${s(r.dS)})</div><div>−TΔS = ${fmt(-r.TdS, 1)} kJ/mol</div><div>ΔG = ΔH − TΔS = ${fmt(r.dG, 1)}</div></div><div class="arrow">${note}</div>`;
-    },
-    check: [{type: "choice", q: "At Tc, which term favors unfolding?", opts: [
-      ["ΔH (negative)", true, "Right. Hydrating newly exposed groups releases heat (ΔH < 0); at low T this outweighs the unfavorable −TΔS."],
-      ["−TΔS (negative)", false, "Not quite. At T<sub>c</sub>, ΔS < 0, so −TΔS is positive and opposes unfolding."]]}],
-    answer: `Cold denaturation (T<sub>c</sub> ≈ ${fmt(KC.Tc, 0)} °C): ΔH &lt; 0 and ΔS &lt; 0. Hydration of newly exposed groups releases heat, and ordering of hydration water around exposed nonpolar groups outweighs the chain's conformational entropy gain, so the net ΔS &lt; 0. At low T the favorable ΔH outweighs the unfavorable −TΔS. T<sub>c</sub> is below 0 °C for this protein. Heat denaturation (T<sub>m</sub>): ΔH &gt; 0 and ΔS &gt; 0. Unfolding frees the chain's conformations, and at high T −TΔS outweighs the enthalpy cost. ΔH changes sign at T<sub>h</sub> = T<sub>m</sub> − ΔH<sub>m</sub>/ΔC<sub>p</sub> ≈ ${fmt(KC.Th, 1)} °C and ΔS at T<sub>s</sub> ≈ ${fmt(KC.Ts, 1)} °C.`,
+    answer: `The high-temperature melting point decreases: the shifted curve crosses zero at approximately ${fmt(MUT.Tm, 1)} °C. At 310.15 K, K<sub>u,mut</sub>/K<sub>u,WT</sub> = exp[8/(0.008314 × 310.15)] ≈ ${fmt(foldK, 1)}. The mutation increases the unfolding equilibrium constant about ${Math.round(foldK)}-fold.`,
   },
 ];
 
@@ -962,7 +935,7 @@ function renderCheck(q) {
 }
 function renderQ() {
   const q = QS[cur]; seen.add(cur);
-  $("qCount").textContent = q.ext ? `Extension` : `Worksheet Q${cur + 1} of 4`;
+  $("qCount").textContent = `Worksheet Q${cur + 1} of 4`;
   renderTabs();
   $("qbody").innerHTML = `
     <div><h2>${sub(q.title)}</h2><div class="slide">${q.slide.replace(/ΔCp/g, "ΔC<sub>p</sub>")}</div></div>
