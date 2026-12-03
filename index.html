@@ -259,6 +259,17 @@ body{font-size:14.5px;padding-block:0}
 .numcell{display:grid;gap:2px;font-size:12.5px;min-width:0}
 .numcell input{font-family:var(--f-mono);font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .numgrid .btn{justify-self:start}
+.panel-head h2{font-size:16.5px}
+.legend{font-size:14px}
+.hint{font-size:13px}
+.ctl-head label{font-size:14.5px}
+.ctl-head .unit{font-size:13px}
+.ctl input[type=number]{font-size:14px}
+.wf-lab{font-size:13.5px}.wf-lab small{font-size:11.5px}
+.wf-val{font-size:14px}
+.sums{font-size:13px}
+.read .l{font-size:12.5px}.read .v{font-size:16px}.read.big .v{font-size:18px}.read .u{font-size:11.5px}
+.molstats{font-size:13px}
 </style>
 </head>
 <body>
@@ -456,11 +467,11 @@ const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 const SANS = '"Public Sans", system-ui, sans-serif';
 function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
 function tag(ctx, txt, x, y, col, align = "center", bg = true) {
-  ctx.font = `600 11.5px ${MONO}`; ctx.textBaseline = "middle";
-  const tw = ctx.measureText(txt).width + 10;
+  ctx.font = `600 15px ${MONO}`; ctx.textBaseline = "middle";
+  const tw = ctx.measureText(txt).width + 12;
   const bx = align === "center" ? x - tw / 2 : align === "left" ? x : x - tw;
-  if (bg) { ctx.fillStyle = rgba(C.panel, 0.92); rrect(ctx, bx, y - 9, tw, 18, 4); ctx.fill(); }
-  ctx.fillStyle = col; ctx.textAlign = "left"; ctx.fillText(txt, bx + 5, y);
+  if (bg) { ctx.fillStyle = rgba(C.panel, 0.92); rrect(ctx, bx, y - 11, tw, 22, 4); ctx.fill(); }
+  ctx.fillStyle = col; ctx.textAlign = "left"; ctx.fillText(txt, bx + 6, y);
   return [bx, bx + tw];
 }
 function arrow(ctx, x1, y1, x2, y2, col, both) {
@@ -494,14 +505,14 @@ function approach(cur, tgt, k) {
 const cvMain = $("cvMain"), cvMol = $("cvMol");
 let mainGeom = null;
 function axes(ctx, w, h, pad, X, Y, yLabel, yFmt, yt) {
-  ctx.font = `11px ${MONO}`; ctx.textBaseline = "middle";
+  ctx.font = `14px ${MONO}`; ctx.textBaseline = "middle";
   ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.fillStyle = C.muted; ctx.textAlign = "right";
   for (const v of yt) { const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.fillText(yFmt(v), pad.l - 8, y); }
   ctx.textAlign = "center";
-  for (const v of ticks(XMIN, XMAX, Math.max(4, Math.round((w - pad.l - pad.r) / 70)))) { const x = Math.round(X(v)) + .5; ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke(); ctx.fillText(fmt(v, 0), x, h - pad.b + 15); }
-  ctx.fillStyle = C.muted; ctx.font = `12px ${SANS}`;
-  ctx.fillText("Temperature (°C)", pad.l + (w - pad.l - pad.r) / 2, h - 7);
-  ctx.save(); ctx.translate(14, pad.t + (h - pad.t - pad.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yLabel, 0, 0); ctx.restore();
+  for (const v of ticks(XMIN, XMAX, Math.max(4, Math.round((w - pad.l - pad.r) / 85)))) { const x = Math.round(X(v)) + .5; ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke(); ctx.fillText(fmt(v, 0), x, h - pad.b + 18); }
+  ctx.fillStyle = C.muted; ctx.font = `15px ${SANS}`;
+  ctx.fillText("Temperature (°C)", pad.l + (w - pad.l - pad.r) / 2, h - 9);
+  ctx.save(); ctx.translate(16, pad.t + (h - pad.t - pad.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yLabel, 0, 0); ctx.restore();
 }
 function probeLine(ctx, px, pad, h) {
   ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.globalAlpha = 0.55;
@@ -509,26 +520,26 @@ function probeLine(ctx, px, pad, h) {
 }
 function dot(ctx, x, y, col, r = 4.2) { ctx.fillStyle = C.panel; ctx.beginPath(); ctx.arc(x, y, r + 1.8, 0, 7); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
 function labelBox(ctx, lines, colors, px, py, w, pad, h) {
-  ctx.font = `600 11.5px ${MONO}`; ctx.textBaseline = "middle";
-  const bw = Math.max(...lines.map(s => ctx.measureText(s).width)) + 16, bh = lines.length * 16 + 8;
+  ctx.font = `600 15px ${MONO}`; ctx.textBaseline = "middle";
+  const bw = Math.max(...lines.map(s => ctx.measureText(s).width)) + 18, bh = lines.length * 20 + 10;
   let bx = px + 12; if (bx + bw > w - pad.r) bx = px - 12 - bw;
   const above = py - bh - 10, high = py < pad.t + (h - pad.t - pad.b) * 0.45;
   const by = Math.min(Math.max(high ? py + 14 : above, pad.t + 2), h - pad.b - bh - 26);
   ctx.fillStyle = rgba(C.panel, 0.94); ctx.strokeStyle = C.line; ctx.lineWidth = 1;
   rrect(ctx, bx, by, bw, bh, 6); ctx.fill(); ctx.stroke();
   ctx.textAlign = "left";
-  lines.forEach((s, i) => { ctx.fillStyle = colors[i]; ctx.fillText(s, bx + 8, by + 12 + i * 16); });
+  lines.forEach((s, i) => { ctx.fillStyle = colors[i]; ctx.fillText(s, bx + 9, by + 15 + i * 20); });
 }
 
 function drawMain(kt) {
   const {ctx, w, h} = fit(cvMain);
-  const pad = {l: 62, r: 14, t: 18, b: 40};
+  const pad = {l: 72, r: 16, t: 20, b: 50};
   const yr = S.yMain;
   const X = v => pad.l + (v - XMIN) / (XMAX - XMIN) * (w - pad.l - pad.r);
   const Y = v => pad.t + (yr[1] - v) / (yr[1] - yr[0]) * (h - pad.t - pad.b);
   mainGeom = {pad, w, h};
   ctx.clearRect(0, 0, w, h);
-  axes(ctx, w, h, pad, X, Y, S.comp ? "kJ/mol" : "ΔG of unfolding (kJ/mol)", v => fmt(v, 0), ticks(yr[0], yr[1], Math.max(4, Math.round((h - pad.t - pad.b) / 55))));
+  axes(ctx, w, h, pad, X, Y, S.comp ? "kJ/mol" : "ΔG of unfolding (kJ/mol)", v => fmt(v, 0), ticks(yr[0], yr[1], Math.max(4, Math.round((h - pad.t - pad.b) / 60))));
 
   ctx.save(); ctx.beginPath(); ctx.rect(pad.l, pad.t, w - pad.l - pad.r, h - pad.t - pad.b); ctx.clip();
   const step = (XMAX - XMIN) / Math.max(200, Math.round(w));
@@ -551,7 +562,7 @@ function drawMain(kt) {
   // "Native favored" inside the dome
   if (S.showLab && S.anatomy && !S.comp && kt.Ts != null && kt.Gmax > 6) {
     const xm = X((kt.Ts + kt.Tm) / 2), ym = Y(kt.Gmax * 0.4);
-    if (xm > pad.l + 50 && xm < w - pad.r - 50 && ym < y0 - 10) { ctx.font = `600 12px ${SANS}`; ctx.fillStyle = C.fold; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Native favored", xm, ym); }
+    if (xm > pad.l + 50 && xm < w - pad.r - 50 && ym < y0 - 10) { ctx.font = `600 15px ${SANS}`; ctx.fillStyle = C.fold; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Native favored", xm, ym); }
   }
 
   // tangent line (slope = −ΔS)
@@ -573,12 +584,12 @@ function drawMain(kt) {
       const rp = g(S.refT, S.pinned.p);
       if (S.ddg && Math.abs(rp.dG - rc.dG) > 0.3) arrow(ctx, xr - 10, Y(rp.dG), xr - 10, Y(rc.dG), C.unfold, false);
       dot(ctx, xr, Y(rp.dG), C.pin, 3.6);
-      tag(ctx, `${S.pinned.short} ${fmt(rp.dG, 1)}`, xr + 8, Y(rp.dG) - (rp.dG >= rc.dG ? 10 : -10), C.muted, "left");
+      if (Math.abs(rp.dG - rc.dG) > 0.3) tag(ctx, `${S.pinned.short} ${fmt(rp.dG, 1)}`, xr + 8, Y(rp.dG) - (rp.dG >= rc.dG ? 10 : -10), C.muted, "left");
       if (S.ddg && Math.abs(rp.dG - rc.dG) > 0.3) tag(ctx, `ΔΔG ${sgn(rc.dG - rp.dG, 1)}`, xr - 16, (Y(rp.dG) + Y(rc.dG)) / 2, C.unfold, "right");
     }
     dot(ctx, xr, Y(rc.dG), C.fold, 3.6);
     tag(ctx, `${S.curShort || ""} ${fmt(rc.dG, 1)}`.trim(), xr + 8, Y(rc.dG) + (S.pinned && g(S.refT, S.pinned.p).dG >= rc.dG ? 10 : -10), C.fold, "left");
-    tag(ctx, `${fmt(S.refT, 0)} °C`, xr, pad.t + 10, C.muted);
+    tag(ctx, `${fmt(S.refT, 0)} °C`, xr + 6, pad.t + 12, C.muted, "left");
   }
 
   // Tm shift arrow
@@ -603,10 +614,10 @@ function drawMain(kt) {
   tags.sort((a, b) => a.t - b.t);
   let lastR = [-1e9, -1e9];
   for (const tg of tags) {
-    const x = X(tg.t); ctx.font = `600 11.5px ${MONO}`;
-    const tw = ctx.measureText(tg.txt).width + 10;
+    const x = X(tg.t); ctx.font = `600 15px ${MONO}`;
+    const tw = ctx.measureText(tg.txt).width + 12;
     let tier = (x - tw / 2 > lastR[0] + 4) ? 0 : 1;
-    const yy = h - pad.b - 12 - tier * 20;
+    const yy = h - pad.b - 15 - tier * 26;
     const [, rgt] = tag(ctx, tg.txt, Math.min(Math.max(x, pad.l + tw / 2), w - pad.r - tw / 2), yy, tg.col);
     lastR[tier] = rgt;
   }
