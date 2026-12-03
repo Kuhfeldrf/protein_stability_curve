@@ -270,6 +270,45 @@ body{font-size:14.5px;padding-block:0}
 .sums{font-size:13px}
 .read .l{font-size:12.5px}.read .v{font-size:16px}.read.big .v{font-size:18px}.read .u{font-size:11.5px}
 .molstats{font-size:13px}
+/* larger text for legibility */
+body{font-size:16px}
+.top h1{font-size:30px}
+.course{font-size:14px}
+.eqn{font-size:14px}
+.about summary{font-size:14.5px}
+.about-box{font-size:15px}
+.qtabs button{font-size:16px;height:34px}
+.qbody h2{font-size:21px}
+.slide{font-size:13.5px}
+.ask{font-size:15.5px}
+.live{font-size:14.5px}
+.live .m{font-size:13.5px}
+.btn{font-size:14.5px;min-height:34px}
+.btn.sm{font-size:14px}
+.chk-q{font-size:15.5px}
+.fb{font-size:14.5px}
+.numcell{font-size:14px}.numcell input{font-size:14.5px}
+.ans{font-size:15px}
+.keyshint{font-size:13.5px}
+.chk{font-size:15px}
+.panel-head h2{font-size:18px}
+.panel-head .sub{font-size:14px}
+.legend{font-size:15px}
+.hint{font-size:14px}
+.ctl-head label{font-size:15.5px}
+.ctl-head .unit{font-size:14px}
+.ctl input[type=number]{font-size:15px}
+.wf-lab{font-size:14.5px}.wf-lab small{font-size:12.5px}
+.wf-val{font-size:15px}
+.sums{font-size:14px}
+.read .l{font-size:13.5px}.read .v{font-size:17px}.read.big .v{font-size:19px}.read .u{font-size:12.5px}
+.molstats{font-size:14px}
+.pill{font-size:13px}
+.look{font-size:12.5px}
+.lab{grid-template-columns:410px minmax(0,1fr)}
+.qfoot{display:none}
+@media (max-width:1060px){.lab{grid-template-columns:minmax(0,1fr)}}
+.eqn{line-height:1.45;padding:6px 14px}
 </style>
 </head>
 <body>
@@ -279,7 +318,7 @@ body{font-size:14.5px;padding-block:0}
       <h1>Protein Stability Curves</h1>
       <div class="course">BB 581 worksheet companion · Athena DeGennaro, Bishal Barman &amp; Rusty Kuhfeld</div>
     </div>
-    <div class="eqn" aria-label="Stability equation">ΔG(T) = ΔH<sub>m</sub>(1 − T/T<sub>m</sub>) + ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)]   K<sub>u</sub> = e<sup>−ΔG/RT</sup>   f<sub>u</sub> = K<sub>u</sub>/(1 + K<sub>u</sub>)</div>
+    <div class="eqn" aria-label="Stability equation">ΔG(T) = ΔH<sub>m</sub>(1 − T/T<sub>m</sub>) + ΔC<sub>p</sub>[(T − T<sub>m</sub>) − T ln(T/T<sub>m</sub>)]<br>K<sub>u</sub> = e<sup>−ΔG/RT</sup>   f<sub>u</sub> = K<sub>u</sub>/(1 + K<sub>u</sub>)</div>
     <details class="about">
       <summary>Model &amp; references</summary>
       <div class="about-box">
@@ -466,12 +505,12 @@ function ticks(min, max, n) {
 const MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 const SANS = '"Public Sans", system-ui, sans-serif';
 function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
-function tag(ctx, txt, x, y, col, align = "center", bg = true) {
-  ctx.font = `600 15px ${MONO}`; ctx.textBaseline = "middle";
-  const tw = ctx.measureText(txt).width + 12;
+function tag(ctx, txt, x, y, col, align = "center", bg = true, k = 1) {
+  ctx.font = `600 ${17 * k}px ${MONO}`; ctx.textBaseline = "middle";
+  const tw = ctx.measureText(txt).width + 12 * k;
   const bx = align === "center" ? x - tw / 2 : align === "left" ? x : x - tw;
-  if (bg) { ctx.fillStyle = rgba(C.panel, 0.92); rrect(ctx, bx, y - 11, tw, 22, 4); ctx.fill(); }
-  ctx.fillStyle = col; ctx.textAlign = "left"; ctx.fillText(txt, bx + 6, y);
+  if (bg) { ctx.fillStyle = rgba(C.panel, 0.92); rrect(ctx, bx, y - 13 * k, tw, 26 * k, 4 * k); ctx.fill(); }
+  ctx.fillStyle = col; ctx.textAlign = "left"; ctx.fillText(txt, bx + 6 * k, y);
   return [bx, bx + tw];
 }
 function arrow(ctx, x1, y1, x2, y2, col, both) {
@@ -505,12 +544,12 @@ function approach(cur, tgt, k) {
 const cvMain = $("cvMain"), cvMol = $("cvMol");
 let mainGeom = null;
 function axes(ctx, w, h, pad, X, Y, yLabel, yFmt, yt) {
-  ctx.font = `14px ${MONO}`; ctx.textBaseline = "middle";
+  ctx.font = `16px ${MONO}`; ctx.textBaseline = "middle";
   ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.fillStyle = C.muted; ctx.textAlign = "right";
   for (const v of yt) { const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke(); ctx.fillText(yFmt(v), pad.l - 8, y); }
   ctx.textAlign = "center";
-  for (const v of ticks(XMIN, XMAX, Math.max(4, Math.round((w - pad.l - pad.r) / 85)))) { const x = Math.round(X(v)) + .5; ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke(); ctx.fillText(fmt(v, 0), x, h - pad.b + 18); }
-  ctx.fillStyle = C.muted; ctx.font = `15px ${SANS}`;
+  for (const v of ticks(XMIN, XMAX, Math.max(4, Math.round((w - pad.l - pad.r) / 85)))) { const x = Math.round(X(v)) + .5; ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, h - pad.b); ctx.stroke(); ctx.fillText(fmt(v, 0), x, h - pad.b + 20); }
+  ctx.fillStyle = C.muted; ctx.font = `17px ${SANS}`;
   ctx.fillText("Temperature (°C)", pad.l + (w - pad.l - pad.r) / 2, h - 9);
   ctx.save(); ctx.translate(16, pad.t + (h - pad.t - pad.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(yLabel, 0, 0); ctx.restore();
 }
@@ -520,20 +559,20 @@ function probeLine(ctx, px, pad, h) {
 }
 function dot(ctx, x, y, col, r = 4.2) { ctx.fillStyle = C.panel; ctx.beginPath(); ctx.arc(x, y, r + 1.8, 0, 7); ctx.fill(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
 function labelBox(ctx, lines, colors, px, py, w, pad, h) {
-  ctx.font = `600 15px ${MONO}`; ctx.textBaseline = "middle";
-  const bw = Math.max(...lines.map(s => ctx.measureText(s).width)) + 18, bh = lines.length * 20 + 10;
+  ctx.font = `600 17px ${MONO}`; ctx.textBaseline = "middle";
+  const bw = Math.max(...lines.map(s => ctx.measureText(s).width)) + 20, bh = lines.length * 23 + 10;
   let bx = px + 12; if (bx + bw > w - pad.r) bx = px - 12 - bw;
   const above = py - bh - 10, high = py < pad.t + (h - pad.t - pad.b) * 0.45;
   const by = Math.min(Math.max(high ? py + 14 : above, pad.t + 2), h - pad.b - bh - 26);
   ctx.fillStyle = rgba(C.panel, 0.94); ctx.strokeStyle = C.line; ctx.lineWidth = 1;
   rrect(ctx, bx, by, bw, bh, 6); ctx.fill(); ctx.stroke();
   ctx.textAlign = "left";
-  lines.forEach((s, i) => { ctx.fillStyle = colors[i]; ctx.fillText(s, bx + 9, by + 15 + i * 20); });
+  lines.forEach((s, i) => { ctx.fillStyle = colors[i]; ctx.fillText(s, bx + 10, by + 16 + i * 23); });
 }
 
 function drawMain(kt) {
   const {ctx, w, h} = fit(cvMain);
-  const pad = {l: 72, r: 16, t: 20, b: 50};
+  const pad = {l: 78, r: 16, t: 22, b: 56};
   const yr = S.yMain;
   const X = v => pad.l + (v - XMIN) / (XMAX - XMIN) * (w - pad.l - pad.r);
   const Y = v => pad.t + (yr[1] - v) / (yr[1] - yr[0]) * (h - pad.t - pad.b);
@@ -562,7 +601,7 @@ function drawMain(kt) {
   // "Native favored" inside the dome
   if (S.showLab && S.anatomy && !S.comp && kt.Ts != null && kt.Gmax > 6) {
     const xm = X((kt.Ts + kt.Tm) / 2), ym = Y(kt.Gmax * 0.4);
-    if (xm > pad.l + 50 && xm < w - pad.r - 50 && ym < y0 - 10) { ctx.font = `600 15px ${SANS}`; ctx.fillStyle = C.fold; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Native favored", xm, ym); }
+    if (xm > pad.l + 50 && xm < w - pad.r - 50 && ym < y0 - 10) { ctx.font = `600 17px ${SANS}`; ctx.fillStyle = C.fold; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("Native favored", xm, ym); }
   }
 
   // tangent line (slope = −ΔS)
@@ -604,7 +643,7 @@ function drawMain(kt) {
 
   // landmarks, drawn like the anatomy slide: dots, dashed drops, tags along the axis
   const L = S.showLab ? S.labels : {};
-  const tags = [];
+  const tags = [], LK = S.bigLab ? Math.max(1, Math.min(3, (w - pad.l - pad.r) / 300)) : 1;
   const drop = (t, yv, col) => { const x = X(t); ctx.strokeStyle = rgba(col, 0.6); ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(Math.round(x) + .5, Y(yv)); ctx.lineTo(Math.round(x) + .5, h - pad.b); ctx.stroke(); ctx.setLineDash([]); };
   const inX = t => t != null && t > XMIN && t < XMAX;
   if (L.Tc && inX(kt.Tc)) { drop(kt.Tc, 0, C.fold); tags.push({t: kt.Tc, txt: `Tc ${fmt(kt.Tc, 1)}°`, col: C.ink}); }
@@ -614,15 +653,15 @@ function drawMain(kt) {
   tags.sort((a, b) => a.t - b.t);
   let lastR = [-1e9, -1e9];
   for (const tg of tags) {
-    const x = X(tg.t); ctx.font = `600 15px ${MONO}`;
-    const tw = ctx.measureText(tg.txt).width + 12;
+    const x = X(tg.t); ctx.font = `600 ${17 * LK}px ${MONO}`;
+    const tw = ctx.measureText(tg.txt).width + 12 * LK;
     let tier = (x - tw / 2 > lastR[0] + 4) ? 0 : 1;
-    const yy = h - pad.b - 15 - tier * 26;
-    const [, rgt] = tag(ctx, tg.txt, Math.min(Math.max(x, pad.l + tw / 2), w - pad.r - tw / 2), yy, tg.col);
+    const yy = h - pad.b - 17 * LK - tier * 30 * LK;
+    const [, rgt] = tag(ctx, tg.txt, Math.min(Math.max(x, pad.l + tw / 2), w - pad.r - tw / 2), yy, tg.col, "center", true, LK);
     lastR[tier] = rgt;
   }
-  if (L.Tc && inX(kt.Tc)) dot(ctx, X(kt.Tc), y0, C.fold, 5);
-  if (L.Tm && inX(kt.Tm)) dot(ctx, X(kt.Tm), y0, C.fold, 5);
+  if (L.Tc && inX(kt.Tc)) dot(ctx, X(kt.Tc), y0, C.fold, 5 * Math.sqrt(LK));
+  if (L.Tm && inX(kt.Tm)) dot(ctx, X(kt.Tm), y0, C.fold, 5 * Math.sqrt(LK));
   if (S.showTh && S.showLab && inX(kt.Th)) dot(ctx, X(kt.Th), y0, C.enth, 4);
   if ((L.Ts || L.Gmax) && inX(kt.Ts) && kt.Gmax > 0) {
     const xs = X(kt.Ts), yp = Y(kt.Gmax);
@@ -630,9 +669,11 @@ function drawMain(kt) {
       ctx.strokeStyle = C.ink; ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(xs + 10, y0); ctx.lineTo(xs + 10, yp); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(xs + 6, y0); ctx.lineTo(xs + 14, y0); ctx.moveTo(xs + 6, yp); ctx.lineTo(xs + 14, yp); ctx.stroke();
-      tag(ctx, `ΔGmax ${fmt(kt.Gmax, 1)} kJ/mol`, xs + 18, y0 - 14, C.ink, "left");
+      const gtxt = LK > 1 ? `ΔGmax ${fmt(kt.Gmax, 1)}` : `ΔGmax ${fmt(kt.Gmax, 1)} kJ/mol`;
+      ctx.font = `600 ${17 * LK}px ${MONO}`; const gw = ctx.measureText(gtxt).width + 12 * LK;
+      tag(ctx, gtxt, Math.min(xs + 18, w - pad.r - gw), y0 - 14 * LK, C.ink, "left", true, LK);
     }
-    dot(ctx, xs, yp, C.fold, 5);
+    dot(ctx, xs, yp, C.fold, 5 * Math.sqrt(LK));
   }
 
   // probe
@@ -803,7 +844,7 @@ const MUT = fromStability(KC.Ts, KC.Gmax - 8, CLASS.dCp);
 const g25 = g(25, CLASS), foldK = Math.exp(8 / (R * (37 + K0)));
 const base = (o = {}) => {
   stopSweep(); setPin(null); setCur("ΔG of unfolding", ""); setComp(false);
-  S.labels = {...ALL_LABELS}; S.anatomy = true; S.tangent = false; S.refT = null; S.shift = false; S.showTh = false; S.calcStep = 0; S.ddg = false;
+  S.labels = {...ALL_LABELS}; S.anatomy = true; S.tangent = false; S.refT = null; S.shift = false; S.showTh = false; S.calcStep = 0; S.ddg = false; S.bigLab = false;
   setLab(true); tweenTo({p: CLASS, T: o.T != null ? o.T : 25});
 };
 const toggleLabel = k => { S.labels[k] = !S.labels[k]; if (S.labels[k]) setLab(true); S.dirty = true; };
@@ -814,7 +855,7 @@ const QS = [
     slide: "Worksheet Q1 · slides 3, 5",
     ask: "Label Tc, Ts, Tm and ΔGmax on the graph. Is a protein most stable at Tm? Why?",
     focus: ["pCurve"], show: [],
-    setup() { base(); S.labels = {Tc: false, Ts: false, Tm: false, Gmax: false}; S.anatomy = false; },
+    setup() { base(); S.labels = {Tc: false, Ts: false, Tm: false, Gmax: false}; S.anatomy = false; S.bigLab = true; },
     tries: [
       ["Label Tc", () => toggleLabel("Tc"), () => S.showLab && S.labels.Tc],
       ["Label Ts", () => toggleLabel("Ts"), () => S.showLab && S.labels.Ts],
@@ -869,7 +910,7 @@ const QS = [
     slide: "Worksheet Q3 · slides 9, 10",
     ask: "Tm = 88.5 °C; ΔHm = 435 kJ/mol; ΔCp = 7.32 kJ/(mol·K). At 25 °C, calculate ΔG, Ku and fu. Show your work.",
     focus: ["pCurve", "pTerms"], show: ["pTerms", "pMol"],
-    setup() { base(); },
+    setup() { base(); S.labels = {Tc: false, Ts: false, Tm: true, Gmax: false}; S.anatomy = false; },
     tries: [
       ["Step 1: ΔG on the curve", () => { S.calcStep = Math.max(S.calcStep, 1); setFocus(["pCurve", "pTerms"]); tweenTo({T: 25}); }],
       ["Step 2: Ku", () => { S.calcStep = Math.max(S.calcStep, 2); setFocus(["reads"]); }],
